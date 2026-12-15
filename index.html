@@ -89,7 +89,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;font-style:norma
 
 .hero-act{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
 .hero-next{font-family:var(--m);font-size:13px;letter-spacing:.04em;color:var(--on-dark);max-width:52ch;margin:0 auto}
-.hero-tag{position:absolute;left:48px;top:112px;text-align:left;color:var(--on-dark)}
 
 /* 2. Intro: statement on white */
 .sec{padding:var(--pad) 0}
@@ -106,7 +105,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;font-style:norma
 .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding:48px 0;border-top:1px solid rgba(255,255,255,.14)}
 .row:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
 .row.flip .row-img{order:-1}
-.row h2{font-size:clamp(32px,3vw,48px);text-transform:uppercase;letter-spacing:-.01em;margin:16px 0 18px}
+.row h2{font-size:clamp(32px,3vw,48px);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 18px}
 .row p{color:var(--on-dark);margin-bottom:28px;max-width:52ch}
 .row-img{border-radius:4px;overflow:hidden;aspect-ratio:3/2;background:var(--pine)}
 .row-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.8);transition:transform .8s var(--ease-out)}
@@ -215,7 +214,6 @@ a.gc:hover{background:rgba(255,255,255,.16)}
   .mnav a{display:block;color:var(--white);text-decoration:none;font-family:var(--m);font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
   .mnav a:last-child{border-bottom:0}
   .hdr-row{padding:0 var(--gut);gap:12px}
-  .hero-tag{left:var(--gut)}
 }
 @media (max-width:1000px){
   :root{--pad:72px}
@@ -238,7 +236,6 @@ a.gc:hover{background:rgba(255,255,255,.16)}
   .hdr .btn .a{display:none}
   .mnav{top:72px}
   .hero{min-height:max(600px,100svh)}
-  .hero-tag{display:none}
   .hero-split{grid-template-columns:1fr;grid-template-rows:1fr 1fr;bottom:auto;height:58%}
   .hero-in{padding-bottom:36px}
   .hero h1{font-size:clamp(32px,9.4vw,40px);margin-bottom:22px}
@@ -302,7 +299,6 @@ a.gc:hover{background:rgba(255,255,255,.16)}
         <img src="pexels-gregory-costa-5733488-half.jpg" width="800" height="900" alt="" fetchpriority="high">
       </picture>
     </div>
-    <p class="hero-tag mono">Work with<br>Victor Pierantoni</p>
     <div class="hero-in">
       <h1 id="h1">1:1 performance coaching <span>for founders and athletes</span></h1>
       <div class="hero-act" id="hero-cta">
@@ -317,7 +313,6 @@ a.gc:hover{background:rgba(255,255,255,.16)}
   <section class="sec intro" id="intro" aria-label="About the coaching">
     <div class="wrap intro-grid">
       <div class="rv">
-        <p class="chip">Online sessions with Victor</p>
         <p class="pull">Bring a decision you keep revisiting, a conversation you are putting off or a moment of pressure you want to handle differently.</p>
       </div>
       <div class="rv">
@@ -337,7 +332,6 @@ a.gc:hover{background:rgba(255,255,255,.16)}
       <div class="giant-cap mono"><span>Founders and business owners</span><span>Athletes aged 18 and older</span></div>
       <div class="row rv">
         <div>
-          <p class="chip">Founders and business owners</p>
           <h2>For founders and business owners</h2>
           <p>Leading a business can put you between a decision and the people who need an answer. You might be postponing feedback to a colleague or deciding which responsibilities to hand over. Start with a situation in your business and the response you want to change.</p>
           <a class="btn btn-white" href="/for-founders"><span class="t">Explore founder coaching</span><span class="a" aria-hidden="true">&rarr;</span></a>
@@ -346,7 +340,6 @@ a.gc:hover{background:rgba(255,255,255,.16)}
       </div>
       <div class="row flip rv">
         <div>
-          <p class="chip">Athletes aged 18 and older</p>
           <h2>For adult athletes</h2>
           <p>You may trust a skill in practice and begin to doubt it in competition. Pressure can pull your concentration toward the last mistake or what might happen next. Start with a moment when your focus or confidence changed and what you noticed.</p>
           <a class="btn btn-white" href="/for-athletes"><span class="t">Explore coaching for athletes</span><span class="a" aria-hidden="true">&rarr;</span></a>
