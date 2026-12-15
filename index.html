@@ -33,6 +33,9 @@ a{color:inherit}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.light :focus-visible{outline-color:var(--night)}
+.on-teal :focus-visible{outline-color:var(--white)}
+.note :focus-visible{outline-color:var(--gold)}
 h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spacing:-.012em}
 
 .btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 30px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;transition:background-color .2s var(--ease-out),color .2s var(--ease-out),transform .2s var(--ease-out)}
@@ -156,8 +159,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
 .final-box{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
 .final .mini{width:170px;height:170px}
 .final h2{font-size:clamp(36px,4vw,60px);line-height:1.05;margin-bottom:20px;max-width:18ch}
-.final p{color:var(--on-dark);margin-bottom:26px;max-width:58ch}
-.final .scope{font-size:15px;color:rgba(255,255,255,.62);margin:20px 0 0}
+.final p{color:rgba(255,255,255,.94);margin-bottom:26px;max-width:58ch}
+.final .scope{font-size:15px;color:rgba(255,255,255,.9);margin:20px 0 0}
 
 /* FOOTER */
 .ftr{background:var(--night);color:rgba(255,255,255,.66);padding:56px 0 40px;font-size:15px;border-top:1px solid rgba(255,255,255,.1)}
@@ -305,7 +308,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
           <li>What do you need to find out before deciding?</li>
         </ul>
         <p>In performance coaching, you and Victor work together on those questions. Personal growth can mean a change you choose in your own life, such as asking a question you have avoided, checking an assumption or taking an action you chose. You can then review what you did and what you learned.</p>
-        <a class="tlink" href="/method">See what a session can involve</a>
+        <a class="btn btn-teal" href="/method">See what a session can involve <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
       <aside class="note rv" aria-labelledby="approach-h">
         <p class="label">The emotional side of the work</p>
@@ -340,7 +343,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
   <!-- 7. How to begin -->
   <section class="sec on-teal steps" aria-labelledby="steps-h">
     <div class="inner">
-      <span class="st" aria-hidden="true">4</span>
       <h2 id="steps-h">A conversation is the next step.</h2>
       <ol class="stations">
         <li class="rv"><h3><span>Step 1</span>Apply</h3><p>Describe what you would like to work on.</p></li>
@@ -354,10 +356,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
   <!-- 8. Quick answers -->
   <section class="sec light ans" aria-labelledby="qa-h">
     <div class="inner ans-grid">
-      <span class="st" aria-hidden="true">5</span>
+      <span class="st" aria-hidden="true">4</span>
       <div>
         <h2 id="qa-h">Quick answers before applying</h2>
-        <a class="tlink" href="/faq">Read common questions</a>
+        <a class="btn btn-teal" href="/faq">Read common questions <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
       <dl>
         <div><dt>Are sessions online?</dt><dd>Yes. Coaching sessions take place online.</dd></div>
@@ -368,9 +370,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
   </section>
 
   <!-- 9. Final invitation -->
-  <section class="sec on-deep final" aria-labelledby="final-h">
+  <section class="sec on-teal final" aria-labelledby="final-h">
     <div class="inner final-box">
-      <span class="st" aria-hidden="true">6</span>
+      <span class="st" aria-hidden="true">5</span>
       <svg class="mini" viewBox="0 0 440 440" aria-hidden="true"><use href="#ensoPath" fill="none" stroke="#d4ae3a" stroke-width="14" stroke-linecap="round"/></svg>
       <div>
         <h2 id="final-h">Bring the situation you want to approach differently.</h2>
@@ -401,7 +403,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
 (function(){
   document.body.classList.add('js');
   var mb=document.querySelector('.menu-btn'),mn=document.getElementById('mnav');
-  mb.addEventListener('click',function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');});
+  function setM(o){mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');}mb.addEventListener('click',function(){setM(!mn.classList.contains('open'));});mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setM(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){setM(false);mb.focus();}});
   /* Enso brush stroke draws once on load; fully drawn without JS or with reduced motion */
   var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var b1=document.querySelector('.enso .b1');
