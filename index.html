@@ -135,13 +135,20 @@ h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05;font-style:norma
 .vic{position:relative;background:var(--teal);color:var(--white);overflow:hidden;isolation:isolate}
 .vic::before{content:"";position:absolute;inset:-10%;z-index:-1;background:url(pexels-rdne-7045435.jpg) center/cover;filter:blur(40px) saturate(.6);opacity:.35}
 .vic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(15,111,105,.9),rgba(10,74,70,.85))}
-.vic-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center;margin-bottom:56px}
-.vic-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.vic-port{width:min(100%,400px);justify-self:end;aspect-ratio:1;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.vic-grid,.vic-cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.vic-grid{align-items:center;margin-bottom:64px}
+.vic-grid h2{max-width:20ch}
+.vic-cards{align-items:stretch}
+.vic-label{color:var(--mint);margin-bottom:16px}
+.vic-port{width:min(100%,400px);justify-self:start;aspect-ratio:1;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
 .vic-port img{width:100%;height:100%;object-fit:cover}
 .vic h2{font-size:clamp(32px,3vw,48px);margin:16px 0 20px}
 .vic p{color:rgba(255,255,255,.86);margin-bottom:28px;max-width:50ch}
-.glass{display:grid;gap:14px}
+.glass{display:grid;gap:24px;grid-template-rows:1fr 1fr}
+.glass .gc.rv{display:flex;flex-direction:column;justify-content:space-between}
+.gc.appr{display:flex;flex-direction:column;align-items:flex-start}
+.gc.appr .btn{margin-top:auto}
+.gc.appr p{margin-bottom:28px}
 .gc{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:24px 28px;text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .2s var(--ease-out)}
 a.gc:hover{background:rgba(255,255,255,.16)}
 .gc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18)}
@@ -151,7 +158,7 @@ a.gc:hover{background:rgba(255,255,255,.16)}
 .gc .go{display:inline-block;margin-top:6px;font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
 .gc h3{font-size:clamp(24px,2vw,30px);margin-bottom:12px}
 .gc .btn{margin-top:20px}
-.ep-note{font-size:15px;color:var(--on-dark);margin-top:4px}
+.ep-note{font-size:15px;color:var(--on-dark);margin:-8px 0 0;grid-column:1}
 
 /* 6. Steps: case-list rows */
 .steps h2{font-size:clamp(34px,3.4vw,54px);margin:16px 0 40px}
@@ -213,7 +220,10 @@ a.gc:hover{background:rgba(255,255,255,.16)}
 @media (max-width:1000px){
   :root{--pad:72px}
   .intro-grid,.row,.vic-grid,.vic-cards,.work-grid{grid-template-columns:1fr;gap:32px}
-  .vic-port{justify-self:start;order:-1}
+  .vic-port{order:-1}
+  .vic-grid{margin-bottom:48px}
+  .vic-cards .ep-note{order:2;margin:-16px 0 0}
+  .gc.appr{order:3}
   .row.flip .row-img{order:0}
   .step{grid-template-columns:1fr;gap:8px}
   .ftr-top{grid-template-columns:1fr}
@@ -380,9 +390,9 @@ a.gc:hover{background:rgba(255,255,255,.16)}
       </div>
       <div class="vic-port rv"><img src="victor.jpg" width="400" height="400" alt="Victor Pierantoni, coach at Liberation Coach" loading="lazy"></div>
     </div>
+    <p class="mono vic-label rv">Hear Victor discuss these ideas</p>
     <div class="vic-cards">
       <div class="glass">
-        <p class="mono rv" style="color:var(--mint)">Hear Victor discuss these ideas</p>
         <a class="gc rv" href="http://supermamas.com/episodeblog/ep235-learning-to-stay-sane-and-zen-stoic-while-in-quarantine-with-life-coach-victor-pierantoni-of-zen-stoic-mastery" target="_blank" rel="noopener">
           <span class="gc-top"><b>Super Mamas</b><span class="mono">Episode 235 &middot; 2020</span></span>
           <span class="go">Listen <span aria-hidden="true">&nearr;</span></span><span class="sr"> (opens in a new tab)</span>
@@ -391,13 +401,13 @@ a.gc:hover{background:rgba(255,255,255,.16)}
           <span class="gc-top"><b>Acta Non Verba</b><span class="mono">Episode 156 &middot; 2023</span></span>
           <span class="go">Listen <span aria-hidden="true">&nearr;</span></span><span class="sr"> (opens in a new tab)</span>
         </a>
-        <p class="ep-note rv">These conversations give background to his ideas.</p>
       </div>
       <div class="gc appr rv">
         <h3 id="approach-h">Reflection and emotional awareness</h3>
         <p>Victor's emotional-awareness teaching includes noticing bodily sensations associated with a feeling. His reflective questions examine the situation and your interpretation of it. The Method page explains these parts of his work in plain language.</p>
         <a class="btn btn-white" href="/method"><span class="t">Understand Victor's approach</span><span class="a" aria-hidden="true">&rarr;</span></a>
       </div>
+      <p class="ep-note rv">These conversations give background to his ideas.</p>
     </div>
     </div>
   </section>
