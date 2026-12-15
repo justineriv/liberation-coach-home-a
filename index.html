@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="victor.jpg" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -16,220 +16,203 @@
 {"@type":"Person","@id":"https://liberation.coach/#victor","name":"Victor Pierantoni","jobTitle":"Coach","worksFor":{"@id":"https://liberation.coach/#business"}}]}
 </script>
 <style>
-/* DESIGN A: "Stillness" | quiet, martial-arts calm, one continuous path */
+/* DESIGN A: "One Coach, One Room" | split screen, a persistent coach panel beside a quiet scrolling read */
 :root{
-  --night:#071f1d; --deep:#0a3532; --teal:#0f6f69; --teal-2:#1a8a82;
-  --gold:#d4ae3a; --rice:#f3eee4; --stone:#d9cfbf; --white:#fff;
-  --on-dark:rgba(255,255,255,.78); --dim:#4f5b58;
-  --serif:'Newsreader',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
-  --ease-out:cubic-bezier(.22,1,.36,1); --pad:72px; --gut:clamp(20px,4vw,56px); --rail:88px;
+  --pine:#0a4a46; --pine-2:#083c39; --ink:#10201e; --teal:#0f6f69;
+  --sand:#ffffff; --sand-line:#d3e2df; --gold:#d2ab2e; --white:#fff;
+  --dim:#4b5753; --on-dark:rgba(255,255,255,.8);
+  --f:'Hanken Grotesk',system-ui,sans-serif;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --hdr:72px; --panel:min(34vw,520px); --pad:72px; --side:clamp(24px,5vw,88px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);font-size:17.5px;line-height:1.7;color:var(--night);background:var(--night);-webkit-font-smoothing:antialiased}
+body{font-family:var(--f);font-size:18px;line-height:1.65;color:var(--ink);background:var(--sand);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--night);padding:10px 16px;z-index:200}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:10px 16px;z-index:200}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.light :focus-visible{outline-color:var(--night)}
-.on-teal :focus-visible{outline-color:var(--white)}
-.note :focus-visible{outline-color:var(--gold)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spacing:-.012em}
+.s-sand :focus-visible,.s-gold :focus-visible{outline-color:var(--ink)}
+.s-teal :focus-visible,.s-ink :focus-visible{outline-color:var(--white)}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;font-style:normal}
 
-.btn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 30px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;transition:background-color .2s var(--ease-out),color .2s var(--ease-out),transform .2s var(--ease-out)}
+/* Buttons: solid only, square-shouldered */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:0 28px;border-radius:6px;font:600 16px/1.1 var(--f);text-decoration:none;transition:background-color .2s var(--ease-out),color .2s var(--ease-out),transform .2s var(--ease-out)}
 .btn:hover{transform:translateY(-2px)}
 .btn .arr{transition:transform .2s var(--ease-out)}
 .btn:hover .arr{transform:translateX(4px)}
-.btn-gold{background:var(--gold);color:var(--night)}
-.btn-gold:hover{background:#e6c254}
-.btn-rice{background:var(--rice);color:var(--deep)}
-.btn-rice:hover{background:var(--white)}
-.btn-night{background:var(--night);color:var(--white)}
-.btn-night:hover{background:#000}
-.btn-teal{background:var(--teal);color:var(--white)}
-.btn-teal:hover{background:var(--deep)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#e2bd45}
+.btn-pine{background:var(--pine);color:var(--white)}
+.btn-pine:hover{background:var(--ink)}
+.btn-sand{background:var(--sand);color:var(--pine)}
+.btn-sand:hover{background:#e3f0ee}
+.btn-ink{background:var(--ink);color:var(--white)}
+.btn-ink:hover{background:#000}
 
-/* Header */
-.hdr{position:sticky;top:0;z-index:100;background:rgba(7,31,29,.95);backdrop-filter:blur(6px)}
-.hdr-row{max-width:1760px;margin:0 auto;padding:0 48px;height:78px;display:flex;align-items:center;gap:32px}
-.logo{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none;font-family:var(--serif);font-size:23px}
-.logo svg{width:30px;height:30px}
-.nav{flex:1;display:flex;justify-content:space-evenly;max-width:720px;margin:0 auto}
-.nav a{color:var(--on-dark);text-decoration:none;font-size:15px;font-weight:500;padding:8px 2px;transition:color .2s var(--ease-out)}
-.nav a:hover{color:var(--gold)}
-.hdr .btn{min-height:46px;padding:0 24px;font-size:15px}
-.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:var(--white);width:46px;height:46px;border-radius:50%;cursor:pointer}
-.menu-btn span{display:block;width:16px;height:2px;background:currentColor;margin:4px auto}
+/* Header: one row, wide strip */
+.hdr{position:sticky;top:0;z-index:100;background:var(--pine-2);color:var(--white)}
+.hdr-row{max-width:1760px;margin:0 auto;padding:0 48px;height:var(--hdr);display:flex;align-items:center;gap:32px}
+.logo{font-size:21px;font-weight:600;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.logo span{font-weight:300}
+.nav{flex:1;display:flex;justify-content:space-evenly;max-width:760px;margin:0 auto}
+.nav a{color:var(--on-dark);text-decoration:none;font-size:15px;font-weight:400;padding:8px 2px;border-bottom:1px solid transparent;transition:color .2s var(--ease-out),border-color .2s var(--ease-out)}
+.nav a:hover{color:var(--white);border-color:var(--gold)}
+.hdr .btn{min-height:44px;padding:0 22px;font-size:15px}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:var(--white);width:44px;height:44px;border-radius:6px;cursor:pointer}
+.menu-btn span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto}
 .mnav{display:none}
 
-/* The path: one continuous rail down the page */
-.sec{position:relative;padding:var(--pad) 0}
-.inner{max-width:1240px;margin:0 auto;padding:0 var(--gut) 0 calc(var(--gut) + var(--rail));position:relative}
-.sec::before{content:"";position:absolute;top:0;bottom:0;left:max(calc(var(--gut) + 22px),calc((100vw - 1240px)/2 + var(--gut) + 22px));width:1px;background:currentColor;opacity:.22}
-.st{position:absolute;left:calc(var(--gut) + 2px);top:6px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:18px;border:1px solid currentColor;background:inherit}
-.dark .st{background:var(--night);color:var(--gold);border-color:var(--gold)}
-.on-teal .st{background:var(--teal);color:var(--white);border-color:rgba(255,255,255,.6)}
-.on-deep .st{background:var(--deep);color:var(--gold);border-color:var(--gold)}
-.light .st{background:var(--rice);color:var(--teal);border-color:var(--teal)}
-.dark{background:var(--night);color:var(--white)}
-.on-deep{background:var(--deep);color:var(--white)}
-.on-teal{background:var(--teal);color:var(--white)}
-.light{background:var(--rice);color:var(--night)}
-.label{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--gold);margin-bottom:14px}
-.light .label{color:var(--teal)}
-.on-teal .label{color:var(--rice)}
+/* SPLIT: persistent coach panel + scrolling read */
+.split{display:grid;grid-template-columns:var(--panel) minmax(0,1fr)}
+.panel{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr));overflow:auto;background:var(--pine);color:var(--white);display:flex;flex-direction:column;justify-content:center;padding:28px clamp(28px,3vw,56px)}
+.panel-in{max-width:340px;margin:0 auto;width:100%}
+.ph{width:min(100%,250px,30vh);aspect-ratio:4/5;border-radius:6px;overflow:hidden;margin-bottom:22px;background:var(--pine-2)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.p-name{font-size:clamp(28px,2.2vw,34px);font-weight:300;line-height:1.1;margin-bottom:20px}
+.panel .btn{width:100%;justify-content:space-between}
+.p-next{font-size:15px;line-height:1.5;color:var(--on-dark);margin-top:12px}
+.p-facts{list-style:none;margin-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.p-facts li{font-size:15px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18);color:var(--white)}
 
-/* HERO */
-.hero{padding:28px 0 60px}
-.hero::before{display:none}
-.hero-grid{max-width:1320px;margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
-.portrait{position:relative;width:min(100%,480px);aspect-ratio:1;justify-self:center}
-.portrait img{position:absolute;inset:12%;width:76%;height:76%;border-radius:50%;object-fit:cover}
-.enso{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.enso path{fill:none;stroke:var(--gold);stroke-linecap:round}
-.enso,.final .mini{filter:url(#brush)}
-.enso .b1{stroke-width:16}
-.enso .b2{stroke-width:3;opacity:.55}
-.hero h1{font-size:clamp(40px,3.9vw,60px);line-height:1.04;margin-bottom:18px;max-width:17ch}
-.hero .pull{font-family:var(--serif);font-size:clamp(20px,1.5vw,23px);line-height:1.38;color:var(--gold);max-width:44ch;margin-bottom:14px}
-.hero .lede{color:var(--on-dark);max-width:62ch;margin-bottom:24px;font-size:16.5px;line-height:1.65}
-.hero-act{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}
-.hero-act small{font-size:15px;color:rgba(255,255,255,.66);max-width:34ch;line-height:1.5}
-.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:var(--on-dark);list-style:none}
-.facts li{display:flex;align-items:center;gap:8px}
-.facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* Read column sections */
+.read{min-width:0}
+.s{padding:var(--pad) var(--side)}
+.s-in{max-width:880px}
+.s-sand{background:var(--sand);color:var(--ink)}
+.s-teal{background:var(--teal);color:var(--white)}
+.s-ink{background:var(--teal);color:var(--white)}
+.s-gold{background:var(--white);color:var(--ink)}
+.lbl{font-size:15px;font-weight:600;margin-bottom:14px;color:var(--teal)}
+.s-teal .lbl{color:var(--sand)}
+.s-ink .lbl{color:rgba(255,255,255,.85)}
+.s h2{font-size:clamp(34px,3.1vw,50px);line-height:1.08;margin-bottom:22px}
+.s p{max-width:60ch}
 
-/* ROUTES as two doors */
-.doors{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
-.door{padding:40px 48px 44px 0;display:flex;flex-direction:column;align-items:flex-start}
-.door+.door{padding:40px 0 44px 48px;border-left:1px solid rgba(255,255,255,.3)}
-.door h2{font-size:clamp(30px,2.8vw,42px);line-height:1.1;margin-bottom:16px}
-.door p{color:rgba(255,255,255,.88);margin-bottom:28px;max-width:46ch}
-.door .btn{margin-top:auto}
-.sec-intro{font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);line-height:1.25;margin-bottom:34px;max-width:30ch}
+/* 1. Intro */
+.intro{padding-top:64px;padding-bottom:64px}
+.intro h1{font-size:clamp(42px,4.1vw,66px);line-height:1.02;margin-bottom:26px;max-width:26ch}
+.intro .pull{font-size:clamp(21px,1.6vw,25px);line-height:1.42;font-weight:400;color:var(--pine);border-top:2px solid var(--gold);padding-top:18px;max-width:40ch;margin-bottom:22px}
+.intro .lede{color:var(--dim)}
+.m-only{display:none}
 
-/* WORK: essay column + questions */
-.work-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px}
-.work h2{font-size:clamp(34px,3.4vw,52px);line-height:1.08;margin-bottom:22px;max-width:16ch}
-.work p{color:var(--dim);margin-bottom:16px;max-width:56ch}
-.qlist{list-style:none;margin:28px 0 30px}
-.qlist li{font-family:var(--serif);font-size:clamp(24px,2.2vw,32px);line-height:1.25;padding:14px 0 14px 34px;position:relative}
-.qlist li::before{content:"";position:absolute;left:0;top:.95em;width:18px;height:1px;background:var(--teal)}
-.tlink{font-weight:600;color:var(--teal);text-underline-offset:5px;text-decoration-thickness:1.5px}
-.tlink:hover{color:var(--deep)}
-.note{background:var(--deep);color:var(--white);border-radius:24px;padding:40px 38px;align-self:start;position:sticky;top:110px}
-.note h3{font-size:clamp(28px,2.4vw,36px);line-height:1.15;margin-bottom:16px}
-.note p{color:var(--on-dark)}
-.note .label{color:var(--gold)}
-.note .btn{margin-top:10px}
+/* 2. Routes: two stacked rows, label column + text */
+.route{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:34px 0;border-top:1px solid rgba(255,255,255,.3)}
+.route:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.route .who{font-size:15px;font-weight:600;color:var(--sand);padding-top:10px}
+.route h2{font-size:clamp(30px,2.6vw,40px);margin-bottom:14px}
+.route p{color:rgba(255,255,255,.94);margin-bottom:24px}
 
-/* VICTOR */
-.vic-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:start}
-.vic h2{font-size:clamp(34px,3.4vw,52px);line-height:1.08;margin-bottom:22px;max-width:18ch}
-.vic p{color:var(--on-dark);margin-bottom:26px;max-width:56ch}
-.listen{list-style:none}
-.listen a{display:flex;gap:22px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.16);text-decoration:none}
-.listen li:first-child a{border-top:1px solid rgba(255,255,255,.16)}
-.listen .yr{font-family:var(--serif);font-size:30px;color:var(--gold);min-width:66px}
-.listen .t{font-family:var(--serif);font-size:24px;line-height:1.2;display:block;transition:color .2s var(--ease-out)}
-.listen .m{font-size:14px;color:rgba(255,255,255,.6)}
-.listen a:hover .t{color:var(--gold)}
+/* 3. Work: the questions as a descending cascade */
+.cascade{list-style:none;margin:36px 0 34px}
+.cascade li{font-size:clamp(26px,2.4vw,36px);font-weight:300;line-height:1.2;padding:16px 0;border-top:1px solid var(--sand-line)}
+.cascade li:last-child{border-bottom:1px solid var(--sand-line)}
+.cascade li:nth-child(2){padding-left:56px}
+.cascade li:nth-child(3){padding-left:112px}
+.work p{color:var(--dim);margin-bottom:18px}
 
-/* STEPS on the rail */
-.steps h2{font-size:clamp(34px,3.4vw,52px);line-height:1.08;margin-bottom:34px}
-.stations{list-style:none;max-width:760px}
-.stations li{position:relative;padding:0 0 30px}
-.stations li::before{content:"";position:absolute;left:calc(-1 * var(--rail) + 15px);top:8px;width:15px;height:15px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px var(--teal)}
-.stations h3{font-size:28px;line-height:1.2;margin-bottom:6px}
-.stations h3 span{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--rice);margin-right:12px;vertical-align:middle}
-.stations p{color:rgba(255,255,255,.88);max-width:56ch}
+/* 4 + 5. Victor + approach */
+.vic p{color:var(--on-dark);margin-bottom:24px}
+.eps{list-style:none;margin:8px 0 14px}
+.eps a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);text-decoration:none}
+.eps li:last-child a{border-bottom:1px solid rgba(255,255,255,.18)}
+.eps .t{font-size:24px;font-weight:300;transition:color .2s var(--ease-out)}
+.eps .m{font-size:15px;color:rgba(255,255,255,.66);white-space:nowrap}
+.eps a:hover .t{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px}
+.vic .eps-note{font-size:15px;color:rgba(255,255,255,.66);margin-bottom:30px}
+.appr{margin-top:56px;padding-top:40px;border-top:2px solid var(--gold);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}
+.appr h2{font-size:clamp(30px,2.6vw,40px)}
 
-/* ANSWERS */
-.ans-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}
-.ans h2{font-size:clamp(32px,3vw,46px);line-height:1.1;margin-bottom:16px}
-.ans dl div{padding:22px 0;border-top:1px solid var(--stone)}
-.ans dl div:last-child{border-bottom:1px solid var(--stone)}
-.ans dt{font-family:var(--serif);font-size:25px;line-height:1.25;margin-bottom:6px}
-.ans dd{color:var(--dim)}
+/* 7. Steps: numbered rows */
+.steps ol{list-style:none;margin:8px 0 34px}
+.steps li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--sand-line)}
+.steps li:last-child{border-bottom:1px solid var(--sand-line)}
+.steps .n{font-size:48px;font-weight:300;line-height:1;color:var(--teal)}
+.steps h3{font-size:26px;font-weight:400;line-height:1.2;margin-bottom:6px}
+.steps p{color:var(--dim)}
 
-/* FINAL */
-.final{text-align:left}
-.final-box{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
-.final .mini{width:170px;height:170px}
-.final h2{font-size:clamp(36px,4vw,60px);line-height:1.05;margin-bottom:20px;max-width:18ch}
-.final p{color:rgba(255,255,255,.94);margin-bottom:26px;max-width:58ch}
-.final .scope{font-size:15px;color:rgba(255,255,255,.9);margin:20px 0 0}
+/* 8. Answers */
+.ans dl{margin:6px 0 30px}
+.ans dl div{padding:20px 0;border-top:1px solid rgba(255,255,255,.3)}
+.ans dl div:last-child{border-bottom:1px solid rgba(255,255,255,.3)}
+.ans dt{font-size:22px;font-weight:400;margin-bottom:4px}
+.ans dd{color:rgba(255,255,255,.92)}
 
-/* FOOTER */
-.ftr{background:var(--night);color:rgba(255,255,255,.66);padding:56px 0 40px;font-size:15px;border-top:1px solid rgba(255,255,255,.1)}
-.ftr .w{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
-.ftr-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12)}
+/* 9. Final */
+.final h2{font-size:clamp(36px,3.6vw,56px);line-height:1.04;max-width:16ch}
+.final p{margin-bottom:24px}
+.final a:not(.btn){font-weight:600}
+.final .scope{font-size:15px;margin:22px 0 0}
+
+/* Footer */
+.ftr{background:var(--pine-2);color:rgba(255,255,255,.7);font-size:15px;padding:52px 48px 40px}
+.ftr-in{max-width:1660px;margin:0 auto}
+.ftr-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.14)}
+.ftr .logo{color:var(--white)}
 .ftr nav{display:flex;flex-wrap:wrap;gap:10px 28px}
 .ftr a{text-decoration:none}
 .ftr a:hover{color:var(--white)}
 .ftr-bot{padding-top:22px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px}
-.ftr-bot p{max-width:70ch}
+.ftr-bot p{max-width:72ch}
 .mbar{display:none}
 
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
-.js .rv.in{opacity:1;transform:none}
-
-@media (max-width:1180px){
+@media (max-width:1240px){
   .nav,.hdr-apply{display:none}
-  .menu-btn{display:block}
-  .hdr .btn-mob{margin-left:auto}
-  .hdr-row{padding:0 var(--gut);gap:14px}
-  .mnav{position:fixed;inset:78px 0 auto 0;background:var(--night);padding:12px var(--gut) 28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .menu-btn{display:block;margin-left:auto}
+  .btn-mob{margin-left:auto}
+  .btn-mob+.menu-btn{margin-left:0}
+  .hdr-row{padding:0 24px;gap:14px}
+  .mnav{position:fixed;inset:var(--hdr) 0 auto 0;background:var(--pine-2);padding:12px 24px 28px}
   .mnav.open{display:block}
-  .mnav a{display:block;color:var(--white);text-decoration:none;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mnav a{display:block;color:var(--white);text-decoration:none;font-size:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 }
-@media (min-width:1181px){.btn-mob{display:none!important}}
+@media (min-width:1241px){.btn-mob{display:none!important}}
 @media (max-width:1000px){
-  :root{--pad:64px}
-  .hero-grid,.work-grid,.vic-grid,.ans-grid{grid-template-columns:1fr;gap:44px}
-  .portrait{width:min(78%,380px)}
-  .note{position:static}
+  :root{--pad:60px}
+  .split{grid-template-columns:1fr}
+  .panel{position:static;height:auto;overflow:visible;padding:22px var(--side)}
+  .panel-in{max-width:none;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px;align-items:center}
+  .ph{width:96px;height:96px;aspect-ratio:1;margin:0;border-radius:50%;grid-row:1/3}
+  .p-name{font-size:26px;margin:0}
+  .panel .btn,.p-next{display:none}
+  .p-facts{grid-column:1/-1;margin-top:16px;display:flex;flex-wrap:wrap;gap:0 24px;border:0}
+  .p-facts li{border:0;padding:4px 0;color:var(--on-dark)}
+  .m-only{display:block}
+  .intro-cta{margin-top:28px}
+  .intro-cta small{display:block;font-size:15px;color:var(--dim);margin-top:12px;max-width:40ch}
+  .appr{grid-template-columns:1fr;gap:20px}
 }
 @media (max-width:760px){
-  :root{--pad:56px;--rail:46px}
   body{font-size:17px}
-  .st{width:30px;height:30px;font-size:15px;left:calc(var(--gut) - 4px)}
-  .sec::before{left:calc(var(--gut) + 10px)}
-  .doors{grid-template-columns:1fr}
-  .door,.door+.door{padding:32px 0;border-left:0}
-  .door+.door{border-top:1px solid rgba(255,255,255,.3)}
-  .final-box{grid-template-columns:1fr;gap:24px}
-  .final .mini{width:110px;height:110px}
-  .stations li::before{left:calc(-1 * var(--rail) + 7px)}
-  main .btn{width:100%;justify-content:center;text-align:center}
-  .note{padding:30px 24px}
+  :root{--pad:52px;--side:22px}
+  .route{grid-template-columns:1fr;gap:6px}
+  .route .who{padding-top:0}
+  .cascade li:nth-child(2){padding-left:28px}
+  .cascade li:nth-child(3){padding-left:56px}
+  .steps li{grid-template-columns:56px minmax(0,1fr)}
+  .steps .n{font-size:38px}
+  main .btn{width:100%;justify-content:space-between}
+  .p-facts{display:none}
   .btn-mob{display:none!important}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--night);border-top:1px solid rgba(255,255,255,.14);transition:transform .3s var(--ease-out)}
-  .mbar .btn{flex:1;justify-content:center;min-height:50px}
+  .btn-mob+.menu-btn{margin-left:auto}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--pine-2);border-top:1px solid rgba(255,255,255,.14);transition:transform .3s var(--ease-out)}
+  .mbar .btn{flex:1;min-height:50px}
   .mbar.hide{transform:translateY(110%)}
-  .ftr{padding-bottom:110px}
+  .ftr{padding:44px 22px 110px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <path id="ensoPath" d="M 212 36 C 318 32 408 112 404 222 C 400 330 318 404 210 402 C 104 400 30 318 34 214 C 38 128 92 66 160 44"/>
-  </defs>
-</svg>
-
 <header class="hdr">
   <div class="hdr-row">
-    <a class="logo" href="/"><svg viewBox="0 0 440 440" aria-hidden="true"><use href="#ensoPath" fill="none" stroke="#d4ae3a" stroke-width="40" stroke-linecap="round"/></svg>Liberation Coach</a>
+    <a class="logo" href="/">Liberation <span>Coach</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/coaching">Coaching</a>
       <a href="/method">Method</a>
@@ -246,148 +229,140 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
   </nav>
 </header>
 
-<main id="main">
-  <!-- 1. Opening -->
-  <section class="sec dark hero" aria-labelledby="h1">
-    <div class="hero-grid">
-      <div class="portrait">
-        <img src="victor.jpg" width="400" height="400" alt="Victor Pierantoni, coach at Liberation Coach" fetchpriority="high">
-        <svg class="enso" viewBox="0 0 440 440" aria-hidden="true">
-          <use class="b1" href="#ensoPath" stroke="#d4ae3a" stroke-width="16" stroke-linecap="round" fill="none"/>
-          <path class="b2" d="M 220 28 C 330 30 414 116 410 226 C 404 334 322 412 212 408" />
-        </svg>
-      </div>
-      <div>
-        <p class="label">Work with Victor Pierantoni</p>
+<div class="split">
+  <aside class="panel" aria-label="Your coach">
+    <div class="panel-in">
+      <div class="ph"><img src="victor.jpg" width="400" height="400" alt="Victor Pierantoni, coach at Liberation Coach" fetchpriority="high"></div>
+      <p class="p-name">Victor Pierantoni</p>
+      <a class="btn btn-gold" href="/apply">Apply for 1:1 coaching <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <p class="p-next">Next step: a discovery Zoom call with Victor, with no obligation to proceed with coaching.</p>
+      <ul class="p-facts" aria-label="How coaching works">
+        <li>Online sessions with Victor</li>
+        <li>Circle access for coaching members</li>
+        <li>Apply, then a discovery Zoom call</li>
+        <li>No obligation to proceed with coaching</li>
+      </ul>
+    </div>
+  </aside>
+
+  <main id="main" class="read">
+    <!-- 1. Opening -->
+    <section class="s s-sand intro" aria-labelledby="h1">
+      <div class="s-in">
+        <p class="lbl">Work with Victor Pierantoni</p>
         <h1 id="h1">1:1 performance coaching for founders and athletes</h1>
         <p class="pull">Bring a decision you keep revisiting, a conversation you are putting off or a moment of pressure you want to handle differently.</p>
         <p class="lede">Performance coaching at Liberation Coach is individual work with Victor Pierantoni on how you respond to a challenge and what you choose to do next. Founders, business owners and athletes aged 18 and older can bring a specific situation, examine the assumptions around it and consider a practical next step.</p>
-        <div class="hero-act" id="hero-cta">
+        <div class="intro-cta m-only" id="hero-cta">
           <a class="btn btn-gold" href="/apply">Apply for 1:1 coaching <span class="arr" aria-hidden="true">&rarr;</span></a>
           <small>Next step: a discovery Zoom call with Victor, with no obligation to proceed with coaching.</small>
         </div>
-        <ul class="facts" aria-label="How coaching works">
-          <li>Online sessions with Victor</li>
-          <li>Circle access for coaching members</li>
-        </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 2. Routes -->
-  <section class="sec on-teal" aria-labelledby="routes-h">
-    <div class="inner">
-      <span class="st" aria-hidden="true">1</span>
-      <p class="label" id="routes-h">Who the coaching is for</p>
-      <div class="doors">
-        <div class="door rv">
-          <h2>For founders and business owners</h2>
-          <p>Leading a business can put you between a decision and the people who need an answer. You might be postponing feedback to a colleague or deciding which responsibilities to hand over. Start with a situation in your business and the response you want to change.</p>
-          <a class="btn btn-rice" href="/for-founders">Explore founder coaching <span class="arr" aria-hidden="true">&rarr;</span></a>
+    <!-- 2. Routes -->
+    <section class="s s-teal" aria-label="Who the coaching is for">
+      <div class="s-in">
+        <div class="route">
+          <p class="who">Founders and business owners</p>
+          <div>
+            <h2>For founders and business owners</h2>
+            <p>Leading a business can put you between a decision and the people who need an answer. You might be postponing feedback to a colleague or deciding which responsibilities to hand over. Start with a situation in your business and the response you want to change.</p>
+            <a class="btn btn-sand" href="/for-founders">Explore founder coaching <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
-        <div class="door rv">
-          <h2>For adult athletes</h2>
-          <p>You may trust a skill in practice and begin to doubt it in competition. Pressure can pull your concentration toward the last mistake or what might happen next. Start with a moment when your focus or confidence changed and what you noticed.</p>
-          <a class="btn btn-night" href="/for-athletes">Explore coaching for athletes <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <div class="route">
+          <p class="who">Athletes aged 18 and older</p>
+          <div>
+            <h2>For adult athletes</h2>
+            <p>You may trust a skill in practice and begin to doubt it in competition. Pressure can pull your concentration toward the last mistake or what might happen next. Start with a moment when your focus or confidence changed and what you noticed.</p>
+            <a class="btn btn-pine" href="/for-athletes">Explore coaching for athletes <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3 + 5. The work and its emotional side -->
-  <section class="sec light work" aria-labelledby="work-h">
-    <div class="inner work-grid">
-      <span class="st" aria-hidden="true">2</span>
-      <div class="rv">
-        <p class="label">What the work is for</p>
+    <!-- 3. What the work is for -->
+    <section class="s s-sand work" aria-labelledby="work-h">
+      <div class="s-in">
+        <p class="lbl">What the work is for</p>
         <h2 id="work-h">Turn a broad concern into something you can work on.</h2>
         <p>You might call it a mental block: you keep second-guessing a decision or putting off a conversation. Start with that specific situation.</p>
-        <ul class="qlist" aria-label="Questions to start with">
+        <ol class="cascade" aria-label="Questions to start with">
           <li>What happened?</li>
           <li>What are you assuming it means?</li>
           <li>What do you need to find out before deciding?</li>
-        </ul>
+        </ol>
         <p>In performance coaching, you and Victor work together on those questions. Personal growth can mean a change you choose in your own life, such as asking a question you have avoided, checking an assumption or taking an action you chose. You can then review what you did and what you learned.</p>
-        <a class="btn btn-teal" href="/method">See what a session can involve <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-pine" href="/method" style="margin-top:12px">See what a session can involve <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
-      <aside class="note rv" aria-labelledby="approach-h">
-        <p class="label">The emotional side of the work</p>
-        <h3 id="approach-h">Reflection and emotional awareness</h3>
-        <p style="margin-bottom:22px">Victor's emotional-awareness teaching includes noticing bodily sensations associated with a feeling. His reflective questions examine the situation and your interpretation of it. The Method page explains these parts of his work in plain language.</p>
-        <a class="btn btn-gold" href="/method">Understand Victor's approach <span class="arr" aria-hidden="true">&rarr;</span></a>
-      </aside>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. Meet Victor -->
-  <section class="sec dark vic" aria-labelledby="victor-h">
-    <div class="inner vic-grid">
-      <span class="st" aria-hidden="true">3</span>
-      <div class="rv">
-        <p class="label">Meet Victor</p>
+    <!-- 4 + 5. Meet Victor, approach -->
+    <section class="s s-ink vic" aria-labelledby="victor-h">
+      <div class="s-in">
+        <p class="lbl">Meet Victor</p>
         <h2 id="victor-h">A coach with a background in martial arts and philosophy</h2>
         <p>Victor Pierantoni is the coach behind Liberation Coach. His background includes martial arts and the Zen and Stoic ideas he has discussed through Zen Stoic. His teaching considers attention, emotional experience and the choices people make in everyday life.</p>
-        <a class="btn btn-rice" href="/about">Read Victor's background <span class="arr" aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="rv">
-        <p class="label">Hear Victor discuss these ideas</p>
-        <ul class="listen">
-          <li><a href="http://supermamas.com/episodeblog/ep235-learning-to-stay-sane-and-zen-stoic-while-in-quarantine-with-life-coach-victor-pierantoni-of-zen-stoic-mastery" target="_blank" rel="noopener"><span class="yr">2020</span><span><span class="t">Super Mamas</span><span class="m">Episode 235 &middot; Listen<span class="sr"> (opens in a new tab)</span></span></span></a></li>
-          <li><a href="https://podcasts.apple.com/ie/podcast/victor-pierantoni-the-zen-stoic-on-the-similarities/id1531794099?i=1000620849756" target="_blank" rel="noopener"><span class="yr">2023</span><span><span class="t">Acta Non Verba</span><span class="m">Episode 156 &middot; Listen<span class="sr"> (opens in a new tab)</span></span></span></a></li>
+        <p style="font-size:15px;margin-bottom:4px;color:rgba(255,255,255,.66)">Hear Victor discuss these ideas</p>
+        <ul class="eps">
+          <li><a href="http://supermamas.com/episodeblog/ep235-learning-to-stay-sane-and-zen-stoic-while-in-quarantine-with-life-coach-victor-pierantoni-of-zen-stoic-mastery" target="_blank" rel="noopener"><span class="t">Super Mamas</span><span class="m">Episode 235 &middot; 2020 &middot; Listen <span aria-hidden="true">&nearr;</span><span class="sr"> (opens in a new tab)</span></span></a></li>
+          <li><a href="https://podcasts.apple.com/ie/podcast/victor-pierantoni-the-zen-stoic-on-the-similarities/id1531794099?i=1000620849756" target="_blank" rel="noopener"><span class="t">Acta Non Verba</span><span class="m">Episode 156 &middot; 2023 &middot; Listen <span aria-hidden="true">&nearr;</span><span class="sr"> (opens in a new tab)</span></span></a></li>
         </ul>
-        <p style="font-size:15px;margin-top:14px;color:rgba(255,255,255,.6)">These conversations give background to his ideas.</p>
+        <p class="eps-note">These conversations give background to his ideas.</p>
+        <a class="btn btn-sand" href="/about">Read Victor's background <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <div class="appr">
+          <h2 id="approach-h">Reflection and emotional awareness</h2>
+          <div>
+            <p>Victor's emotional-awareness teaching includes noticing bodily sensations associated with a feeling. His reflective questions examine the situation and your interpretation of it. The Method page explains these parts of his work in plain language.</p>
+            <a class="btn btn-sand" href="/method">Understand Victor's approach <span class="arr" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 7. How to begin -->
-  <section class="sec on-teal steps" aria-labelledby="steps-h">
-    <div class="inner">
-      <h2 id="steps-h">A conversation is the next step.</h2>
-      <ol class="stations">
-        <li class="rv"><h3><span>Step 1</span>Apply</h3><p>Describe what you would like to work on.</p></li>
-        <li class="rv"><h3><span>Step 2</span>Meet Victor on Zoom</h3><p>The next step is a discovery call with Victor to explore fit. There is no obligation to proceed with coaching.</p></li>
-        <li class="rv"><h3><span>Step 3</span>Decide whether to work together</h3><p>If you choose to begin coaching, sessions take place online and coaching members receive Circle access.</p></li>
-      </ol>
-      <a class="btn btn-rice" href="/coaching">Explore 1:1 coaching <span class="arr" aria-hidden="true">&rarr;</span></a>
-    </div>
-  </section>
+    <!-- 7. How to begin -->
+    <section class="s s-sand steps" aria-labelledby="steps-h">
+      <div class="s-in">
+        <h2 id="steps-h">A conversation is the next step.</h2>
+        <ol>
+          <li><span class="n" aria-hidden="true">1</span><div><h3>Apply</h3><p>Describe what you would like to work on.</p></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><h3>Meet Victor on Zoom</h3><p>The next step is a discovery call with Victor to explore fit. There is no obligation to proceed with coaching.</p></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><h3>Decide whether to work together</h3><p>If you choose to begin coaching, sessions take place online and coaching members receive Circle access.</p></div></li>
+        </ol>
+        <a class="btn btn-pine" href="/coaching">Explore 1:1 coaching <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
 
-  <!-- 8. Quick answers -->
-  <section class="sec light ans" aria-labelledby="qa-h">
-    <div class="inner ans-grid">
-      <span class="st" aria-hidden="true">4</span>
-      <div>
+    <!-- 8. Quick answers -->
+    <section class="s s-teal ans" aria-labelledby="qa-h">
+      <div class="s-in">
         <h2 id="qa-h">Quick answers before applying</h2>
-        <a class="btn btn-teal" href="/faq">Read common questions <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <dl>
+          <div><dt>Are sessions online?</dt><dd>Yes. Coaching sessions take place online.</dd></div>
+          <div><dt>Is Circle access included?</dt><dd>Yes. All coaching members receive Circle access.</dd></div>
+          <div><dt>What happens after I apply?</dt><dd>The next step is a discovery Zoom call with Victor. There is no obligation to proceed with coaching.</dd></div>
+        </dl>
+        <a class="btn btn-sand" href="/faq">Read common questions <span class="arr" aria-hidden="true">&rarr;</span></a>
       </div>
-      <dl>
-        <div><dt>Are sessions online?</dt><dd>Yes. Coaching sessions take place online.</dd></div>
-        <div><dt>Is Circle access included?</dt><dd>Yes. All coaching members receive Circle access.</dd></div>
-        <div><dt>What happens after I apply?</dt><dd>The next step is a discovery Zoom call with Victor. There is no obligation to proceed with coaching.</dd></div>
-      </dl>
-    </div>
-  </section>
+    </section>
 
-  <!-- 9. Final invitation -->
-  <section class="sec on-teal final" aria-labelledby="final-h">
-    <div class="inner final-box">
-      <span class="st" aria-hidden="true">5</span>
-      <svg class="mini" viewBox="0 0 440 440" aria-hidden="true"><use href="#ensoPath" fill="none" stroke="#d4ae3a" stroke-width="14" stroke-linecap="round"/></svg>
-      <div>
+    <!-- 9. Final invitation -->
+    <section class="s s-gold final" aria-labelledby="final-h">
+      <div class="s-in">
         <h2 id="final-h">Bring the situation you want to approach differently.</h2>
         <p>Explore <a href="/about">Victor's background</a> and <a href="/method">how he approaches coaching</a>, then describe what you would like to work on.</p>
         <a class="btn btn-gold" href="/apply">Apply for 1:1 coaching <span class="arr" aria-hidden="true">&rarr;</span></a>
         <p class="scope">Your next step is a discovery Zoom call with Victor, with no obligation to proceed with coaching. Coaching is educational and does not replace medical, psychological, legal or financial advice.</p>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
+</div>
 
 <footer class="ftr">
-  <div class="w">
+  <div class="ftr-in">
     <div class="ftr-top">
-      <div><a class="logo" href="/"><svg viewBox="0 0 440 440" aria-hidden="true"><use href="#ensoPath" fill="none" stroke="#d4ae3a" stroke-width="40" stroke-linecap="round"/></svg>Liberation Coach</a><p style="margin-top:12px">Online 1:1 coaching with Victor Pierantoni. <a href="mailto:victor@zenstoic.com" style="text-decoration:underline">victor@zenstoic.com</a></p></div>
+      <div><a class="logo" href="/">Liberation <span>Coach</span></a><p style="margin-top:10px">Online 1:1 coaching with Victor Pierantoni. <a href="mailto:victor@zenstoic.com" style="text-decoration:underline">victor@zenstoic.com</a></p></div>
       <nav aria-label="Footer"><a href="/faq">FAQ</a><a href="/contact">Contact</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-of-service">Terms of Service</a><a href="/coaching-disclaimer">Coaching Disclaimer</a><a href="/accessibility">Accessibility</a></nav>
     </div>
     <div class="ftr-bot">
@@ -397,24 +372,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;font-style:normal;letter-spaci
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn btn-gold" href="/apply">Apply for 1:1 coaching</a></div>
+<div class="mbar" id="mbar"><a class="btn btn-gold" href="/apply">Apply for 1:1 coaching <span class="arr" aria-hidden="true">&rarr;</span></a></div>
 
 <script>
 (function(){
-  document.body.classList.add('js');
   var mb=document.querySelector('.menu-btn'),mn=document.getElementById('mnav');
-  function setM(o){mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');}mb.addEventListener('click',function(){setM(!mn.classList.contains('open'));});mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setM(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){setM(false);mb.focus();}});
-  /* Enso brush stroke draws once on load; fully drawn without JS or with reduced motion */
-  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var b1=document.querySelector('.enso .b1');
-  if(b1&&!still&&b1.getTotalLength){
-    var src=document.getElementById('ensoPath'),L=Math.ceil(src.getTotalLength())+20;
-    b1.style.strokeDasharray=L;b1.style.strokeDashoffset=L;
-    requestAnimationFrame(function(){requestAnimationFrame(function(){b1.style.transition='stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)';b1.style.strokeDashoffset=0;});});
-  }
-  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return;}
-  var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(e){rio.observe(e)});
+  function setM(o){mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');}
+  mb.addEventListener('click',function(){setM(!mn.classList.contains('open'));});
+  mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setM(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){setM(false);mb.focus();}});
+  if(!('IntersectionObserver' in window))return;
   var bar=document.getElementById('mbar'),cta=document.getElementById('hero-cta'),fin=document.querySelector('.final');
   var vis={};var bio=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target===cta?'c':'f']=e.isIntersecting});bar.classList.toggle('hide',!!(vis.c||vis.f));});
   bio.observe(cta);bio.observe(fin);
